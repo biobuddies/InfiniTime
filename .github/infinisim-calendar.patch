@@ -1,0 +1,56 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 316090b..19243bd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -194,6 +194,8 @@ target_sources(infinisim PUBLIC
+   ${InfiniTime_DIR}/src/components/alarm/AlarmController.cpp
+   ${InfiniTime_DIR}/src/components/ble/BleController.h
+   ${InfiniTime_DIR}/src/components/ble/BleController.cpp
++  ${InfiniTime_DIR}/src/components/ble/CalendarService.h
++  ${InfiniTime_DIR}/src/components/ble/CalendarService.cpp
+   ${InfiniTime_DIR}/src/components/datetime/DateTimeController.h
+   ${InfiniTime_DIR}/src/components/datetime/DateTimeController.cpp
+   ${InfiniTime_DIR}/src/components/settings/Settings.h
+diff --git a/sim/components/ble/NimbleController.cpp b/sim/components/ble/NimbleController.cpp
+index 57977f8..d799cce 100644
+--- a/sim/components/ble/NimbleController.cpp
++++ b/sim/components/ble/NimbleController.cpp
+@@ -45,6 +45,7 @@ NimbleController::NimbleController(Pinetime::System::SystemTask& systemTask,
+     //    currentTimeService {dateTimeController},
+     musicService {*this},
+     weatherService {dateTimeController},
++    calendarService {dateTimeController},
+     //    batteryInformationService {batteryController},
+     //    immediateAlertService {systemTask, notificationManager},
+     //    heartRateService {systemTask, heartRateController},
+diff --git a/sim/components/ble/NimbleController.h b/sim/components/ble/NimbleController.h
+index 222055a..d8f9357 100644
+--- a/sim/components/ble/NimbleController.h
++++ b/sim/components/ble/NimbleController.h
+@@ -10,6 +10,7 @@
+ // #include "components/ble/AlertNotificationClient.h"
+ #include "components/ble/AlertNotificationService.h"
+ // #include "components/ble/BatteryInformationService.h"
++#include "components/ble/CalendarService.h"
+ // #include "components/ble/CurrentTimeClient.h"
+ // #include "components/ble/CurrentTimeService.h"
+ // #include "components/ble/DeviceInformationService.h"
+@@ -86,6 +87,10 @@ namespace Pinetime {
+         return weatherService;
+       };
+ 
++      Pinetime::Controllers::CalendarService& calendar() {
++        return calendarService;
++      };
++
+       uint16_t connHandle();
+       void NotifyBatteryLevel(uint8_t level);
+ 
+@@ -116,6 +121,7 @@ namespace Pinetime {
+       //      CurrentTimeService currentTimeService;
+       MusicService musicService;
+       SimpleWeatherService weatherService;
++      CalendarService calendarService;
+       NavigationService navService;
+       //      BatteryInformationService batteryInformationService;
+       //      ImmediateAlertService immediateAlertService;
