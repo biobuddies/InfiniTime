@@ -16,6 +16,7 @@ InfiniTime has 13 apps on the `main` branch at the time of writing.
 - Metronome
 - Maps
 - Weather
+- Agenda
 
 ### Stopwatch
 ![Stopwatch UI](/doc/gettingStarted/AppsScreenshots/stopwatch.png)
@@ -97,3 +98,9 @@ InfiniTime has 13 apps on the `main` branch at the time of writing.
 ![Weather UI](/doc/gettingStarted/AppsScreenshots/Weather.png)
 - This app shows weather info.
     - Please note that this app is not very useful without a device connected.
+
+### Agenda
+![Agenda UI](/doc/gettingStarted/AppsScreenshots/Agenda.png)
+- This app shows calendar events from a companion app, three at a time.
+    - Swipe up for later events and down for earlier ones.
+    - Events disappear after a reboot until the companion app reconnects.
