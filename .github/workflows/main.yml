@@ -3,7 +3,7 @@ name: CI
 # Run this workflow whenever the build may be affected
 on:
   push:
-    branches: [ main, rfc-3339-watch-face ]
+    branches: [ main ]
     paths-ignore:
       - 'doc/**'
       - '**.md'
