@@ -12,6 +12,7 @@ on:
     paths-ignore:
       - 'doc/**'
       - '**.md'
+  workflow_dispatch:
 
 jobs:
   build-firmware:
@@ -78,6 +79,31 @@ jobs:
         with:
           name: InfiniTime resources ${{ env.REF_NAME }}
           path: ./build/output/infinitime-resources-*.zip
+
+  # Phones can download release assets without signing in or unwrapping an artifact
+  release-dfu:
+    # Pull requests from forks get a read-only token
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: build-firmware
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      TABR: ${{ github.head_ref || github.ref_name }}
+      TARGET: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: InfiniTime DFU *
+          path: dfu
+          merge-multiple: true
+      - run: |
+          (cd dfu && zip ../pinetime-mcuboot-app-dfu.zip -- *)
+          gh release view "$TABR" >/dev/null 2>&1 \
+            || gh release create "$TABR" --notes '' --prerelease --target "$TARGET"
+          gh release upload "$TABR" pinetime-mcuboot-app-dfu.zip --clobber
 
   build-simulator:
     runs-on: ubuntu-22.04

@@ -1,6 +1,6 @@
 # Watchfaces
 
-InfiniTime has 9 watch faces on the `main` branch at the time of writing.
+InfiniTime has 10 watch faces on the `main` branch at the time of writing.
 
 ## List of apps
 - Digital
@@ -12,6 +12,7 @@ InfiniTime has 9 watch faces on the `main` branch at the time of writing.
 - Numerals
 - Pride Flag
 - Legend
+- RFC 3339
 
 ### Digital
 ![Digital face](/doc/gettingStarted/Watchfaces/Digital.png)
@@ -43,3 +44,9 @@ InfiniTime has 9 watch faces on the `main` branch at the time of writing.
 ### Legend
 ![Legend face](/doc/gettingStarted/Watchfaces/Legend.png)
     - The amber dot in top-left corner is a notification indicator. The red or blue line indicates that notifications are muted.
+
+### RFC 3339
+![RFC 3339 face](/doc/gettingStarted/Watchfaces/Rfc3339.png)
+    - The [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) date and the weeks are local; UTC (`Z`), US Eastern (`E`), and US Pacific (`P`) times may fall on the day before or after.
+    - The zones need a companion app that sends the UTC offset; until then, local time is taken for UTC.
+    - Week numbers match GNU `date`: `U` (`%U`) weeks start on Sunday, `V` (`%V`) ISO 8601 weeks on Monday.
