@@ -123,6 +123,7 @@ DisplayApp::DisplayApp(Drivers::St7789& lcd,
                  alarmController,
                  brightnessController,
                  nullptr,
+                 nullptr,
                  filesystem,
                  timer,
                  nullptr,
@@ -724,6 +725,10 @@ void DisplayApp::Register(Pinetime::System::SystemTask* systemTask) {
 
 void DisplayApp::Register(Pinetime::Controllers::SimpleWeatherService* weatherService) {
   this->controllers.weatherController = weatherService;
+}
+
+void DisplayApp::Register(Pinetime::Controllers::CalendarService* calendarService) {
+  this->controllers.calendarService = calendarService;
 }
 
 void DisplayApp::Register(Pinetime::Controllers::MusicService* musicService) {

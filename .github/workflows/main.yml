@@ -104,6 +104,8 @@ jobs:
       run:  |
         git clone https://github.com/InfiniTimeOrg/InfiniSim.git --depth 1 --branch main
         git -C InfiniSim submodule update --init lv_drivers
+        # InfiniSim replaces NimbleController, so needs its own calendar()
+        git -C InfiniSim apply "$PWD/.github/infinisim-calendar.patch"
 
     - name: CMake
       # disable BUILD_RESOURCES as this is already done when building the firmware

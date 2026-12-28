@@ -141,6 +141,7 @@ void SystemTask::Work() {
 
   displayApp.Register(this);
   displayApp.Register(&nimbleController.weather());
+  displayApp.Register(&nimbleController.calendar());
   displayApp.Register(&nimbleController.music());
   displayApp.Register(&nimbleController.navigation());
   displayApp.Start(bootError);

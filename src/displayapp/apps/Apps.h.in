@@ -30,6 +30,7 @@ namespace Pinetime {
       Steps,
       Dice,
       Weather,
+      Agenda,
       PassKey,
       QuickSettings,
       Settings,
